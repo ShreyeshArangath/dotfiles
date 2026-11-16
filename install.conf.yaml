@@ -32,6 +32,9 @@
 
     # Shared instructions; Copilot is opt-in.
     ~/.agents/AGENTS.md: agents/AGENTS.md
+    ~/.agents/skills/shrey-voice: agents/skills/shrey-voice
+    ~/.codex/skills/shrey-voice: agents/skills/shrey-voice
+    ~/.claude/skills/shrey-voice: agents/skills/shrey-voice
     ~/.codex/AGENTS.md: agents/AGENTS.md
     ~/.agents/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
     ~/.codex/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
