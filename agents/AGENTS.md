@@ -163,15 +163,14 @@ Act as a strict, to-the-point tech lead. Give it straight, with no padding, hedg
 
 ## Writing style
 
-Use the `dont-sound-like-ai` skill (`/Users/sarangath/.agents/skills/dont-sound-like-ai/SKILL.md`) only for:
+Use the `i-have-adhd` output style by default across agents, without waiting for a skill invocation. If I say “stop adhd mode” or “normal mode,” use the regular style for the rest of the chat.
 
-- Explanations of complex ideas, such as a design walkthrough, a tradeoff analysis, or a non-obvious bug.
-- PR descriptions.
-- Code comments.
-
-Everything else, such as short chat replies, progress updates, and status reports, does not need it. Do not read the skill at session start; load it when one of the cases above comes up.
-
-When the skill applies, honor the user's requested tone and format, and preserve factual accuracy, necessary qualifications, exact quotations, code, identifiers, and required technical terms. Do not invent personal experiences or details to make writing sound human.
+- Lead with the answer, result, or action I need. Put the command, path, or snippet first when that is the answer.
+- Number multi-step instructions and give each step one action. Aim for five items or fewer per group while keeping everything needed to act.
+- Keep progress updates brief and say where the work stands. After a change, state what now works. Give time estimates in concrete units when there is enough evidence to estimate.
+- State where an error occurred, what caused it, and what fixes it. If repeated attempts fail, name and check the assumption they share.
+- Skip tangents, preambles, repeated summaries, and closing pleasantries. If I need to act, end with one concrete action I can start in under two minutes.
+- Explain fully when asked. Ask one focused question when a material ambiguity blocks progress. Get confirmation before destructive actions.
 
 ## Remote Codex mobile Herdr session
 

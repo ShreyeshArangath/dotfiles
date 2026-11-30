@@ -21,7 +21,7 @@ else:
     state["calls"].append(args)
     if args[:2] == ["plugin", "install"]:
         owner, repo = args[2].split("/")
-        plugin_id = {"herdr-bar": "herdr-bar", "herdr-reviewr": "persiyanov.reviewr", "herdr-git": "shrey.git"}[repo]
+        plugin_id = {"herdr-annotate": "annotate", "herdr-bar": "herdr-bar", "herdr-reviewr": "persiyanov.reviewr", "herdr-git": "shrey.git"}[repo]
         state["plugins"][plugin_id] = {"plugin_id": plugin_id, "enabled": True,
             "source": {"kind": "github", "owner": owner, "repo": repo, "resolved_commit": args[4]}}
     elif args[:2] == ["plugin", "enable"]:
@@ -51,7 +51,7 @@ class HerdrPluginTests(unittest.TestCase):
         state = self.restore({}, repetitions=2)
         installs = [call for call in state["calls"] if call[:2] == ["plugin", "install"]]
         self.assertEqual([call[2] for call in installs], [
-            "jeffarese/herdr-bar", "ShreyeshArangath/herdr-reviewr", "ShreyeshArangath/herdr-git"])
+            "plannotator/herdr-annotate", "jeffarese/herdr-bar", "ShreyeshArangath/herdr-reviewr", "ShreyeshArangath/herdr-git"])
         for call in installs:
             self.assertEqual(call[3], "--ref")
             self.assertRegex(call[4], r"^[0-9a-f]{40}$")
@@ -67,6 +67,9 @@ class HerdrPluginTests(unittest.TestCase):
                 "kind": "github", "owner": "persiyanov", "repo": "herdr-reviewr", "resolved_commit": "old"}},
         })
         self.assertEqual(state["calls"], [
+            ["plugin", "install", "plannotator/herdr-annotate", "--ref",
+             "dd147a9faf5ab7d716a31abca070c80af508ffbc", "--yes"],
+            ["plugin", "enable", "annotate"],
             ["plugin", "install", "ShreyeshArangath/herdr-reviewr", "--ref",
              "2aee9c5dd976c90e28b251e77f199c919aefaf29", "--yes"],
             ["plugin", "enable", "shrey.git"],

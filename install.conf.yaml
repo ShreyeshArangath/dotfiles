@@ -32,6 +32,9 @@
 
     # Shared instructions; Copilot is opt-in.
     ~/.agents/AGENTS.md: agents/AGENTS.md
+    ~/.agents/skills/shreview: agents/skills/shreview
+    ~/.codex/skills/shreview: agents/skills/shreview
+    ~/.claude/skills/shreview: agents/skills/shreview
     ~/.codex/AGENTS.md: agents/AGENTS.md
     ~/.agents/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
     ~/.codex/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
@@ -46,11 +49,13 @@
       if: '[ "${DOTFILES_WITH_COPILOT:-0}" = 1 ]'
 
     # Claude Code - personal skills and hooks
-    ~/.claude/skills/code-review: claude/skills/code-review
     ~/.claude/skills/worktree-manager: claude/skills/worktree-manager
     ~/.claude/hooks/notify-on-stop.py: claude/hooks/notify-on-stop.py
     ~/.claude/claude-logo.png: claude/claude-logo.png
 
+    ~/.copilot/skills/shreview:
+      path: agents/skills/shreview
+      if: '[ "${DOTFILES_WITH_COPILOT:-0}" = 1 ]'
     ~/.copilot/skills/humanizer:
       path: copilot/skills/humanizer
       if: '[ "${DOTFILES_WITH_COPILOT:-0}" = 1 ]'

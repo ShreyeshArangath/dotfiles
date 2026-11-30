@@ -6,6 +6,7 @@ import subprocess
 
 
 PLUGINS = (
+    ("annotate", "plannotator/herdr-annotate", "dd147a9faf5ab7d716a31abca070c80af508ffbc"),
     ("herdr-bar", "jeffarese/herdr-bar", "d9cdd88cb734615e96b1c37ed17fc39be904f060"),
     ("persiyanov.reviewr", "ShreyeshArangath/herdr-reviewr", "2aee9c5dd976c90e28b251e77f199c919aefaf29"),
     ("shrey.git", "ShreyeshArangath/herdr-git", "fee207820a98b916c237750fdd70d3c4e60a551d"),

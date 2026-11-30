@@ -53,6 +53,8 @@ class SetupTests(unittest.TestCase):
             ".agents/skills/five-knuckle-shuffle": "agents/skills/five-knuckle-shuffle",
             ".codex/skills/five-knuckle-shuffle": "agents/skills/five-knuckle-shuffle",
         }
+        expected.update({f"{agent}/skills/shreview": "agents/skills/shreview"
+                         for agent in (".agents", ".codex", ".claude")})
         for destination, source in expected.items():
             with self.subTest(destination=destination):
                 link = self.home / destination
@@ -67,6 +69,8 @@ class SetupTests(unittest.TestCase):
         self.assert_success(self.setup_configs("--with-copilot"))
         instructions = self.home / ".copilot/copilot-instructions.md"
         self.assertEqual(instructions.resolve(), ROOT / "claude/AGENTS.md")
+        self.assertEqual((self.home / ".copilot/skills/shreview").resolve(),
+                         ROOT / "agents/skills/shreview")
         skill = self.home / ".copilot/skills/humanizer"
         self.assertEqual(skill.resolve(), ROOT / "copilot/skills/humanizer")
         self.assertEqual((self.home / ".copilot/settings.json").read_bytes(),

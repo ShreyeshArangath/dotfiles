@@ -119,6 +119,18 @@
           "fn"
         ]
       }
+    },
+    {
+      "action" : {
+        "bundleIdentifier" : "com.anthropic.claudefordesktop",
+        "type" : "openApp"
+      },
+      "input" : {
+        "key" : "d",
+        "modifiers" : [
+          "fn"
+        ]
+      }
     }
   ],
   "superKey" : "controlOption",

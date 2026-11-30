@@ -159,9 +159,9 @@ alias vim="nvim"
 alias notify="terminal-notifier -sound default -ignoreDnD"
 alias elon='cursor agent --yolo'
 alias elon-gotta-read='cursor'
-alias claudinho="claude --dangerously-skip-permissions --model opus"
+alias claudinho="CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 claude --dangerously-skip-permissions --model opus"
 alias copium="copilot --autopilot"
-alias gippity='codex --dangerously-bypass-approvals-and-sandbox'
+alias gippity='codex --dangerously-bypass-approvals-and-sandbox --no-alt-screen'
 alias kayfabe-dev="$HOME/personal/kayfabe/target/debug/kayfabe"
 alias kayfabe-dev-build="cargo build --manifest-path $HOME/personal/kayfabe/Cargo.toml"
 

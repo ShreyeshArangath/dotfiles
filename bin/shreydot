@@ -102,17 +102,20 @@ def profile_links(name, minimal, with_copilot):
     if name == "agents":
         links = {
             ".agents/AGENTS.md": "agents/AGENTS.md",
+            ".agents/skills/shreview": "agents/skills/shreview",
+            ".codex/skills/shreview": "agents/skills/shreview",
+            ".claude/skills/shreview": "agents/skills/shreview",
             ".codex/AGENTS.md": "agents/AGENTS.md",
             ".agents/skills/five-knuckle-shuffle": "agents/skills/five-knuckle-shuffle",
             ".codex/skills/five-knuckle-shuffle": "agents/skills/five-knuckle-shuffle",
             ".claude/CLAUDE.md": "claude/AGENTS.md",
-            ".claude/skills/code-review": "claude/skills/code-review",
             ".claude/skills/worktree-manager": "claude/skills/worktree-manager",
             ".claude/hooks/notify-on-stop.py": "claude/hooks/notify-on-stop.py",
             ".claude/claude-logo.png": "claude/claude-logo.png",
         }
         if with_copilot:
             links[".copilot/copilot-instructions.md"] = "claude/AGENTS.md"
+            links[".copilot/skills/shreview"] = "agents/skills/shreview"
             links[".copilot/skills/humanizer"] = "copilot/skills/humanizer"
         return links
     raise SystemExit("Unknown profile: {}".format(name))

@@ -176,6 +176,7 @@ After setup:
 | `herdr/` | Theme, navigation, agent restore preferences, silent notification sound, plugin installer |
 | `ghostty/` | Shift+Enter and macOS window preferences |
 | `karabiner/` | macOS keyboard remapping |
+| [`rho/`](rho/README.md) | Rho super-key app launchers, key remap, and config snapshot |
 | `cursor/` | Cursor settings for the embedded Neovim config |
 | `claude/` | Shared agent instructions, personal skills, notification hook |
 | `copilot/` | Optional personal defaults and humanizer skill (`--with-copilot`) |

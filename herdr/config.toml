@@ -40,6 +40,12 @@ resize_pane_down = "alt+shift+j"
 resize_pane_up = "alt+shift+k"
 resize_pane_right = "alt+shift+l"
 
+[[keys.command]]
+key = "alt+s"
+type = "shell"
+command = "/Users/sarangath/personal/dotfiles/herdr/bin/pane-spin-ccw.sh"
+description = "spin panes counter-clockwise"
+
 [ui.toast]
 # Ask Ghostty for the desktop notification so a click focuses this window.
 delivery = "terminal"
@@ -82,3 +88,39 @@ key = "prefix+h"
 type = "plugin_action"
 command = "shrey.git.toggle"
 description = "toggle Git pane"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "annotate.capture"
+description = "annotate selected text"
+
+[[keys.command]]
+key = "prefix+shift+a"
+type = "plugin_action"
+command = "annotate.copy-context"
+description = "copy annotations as context"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "annotate.manage"
+description = "manage annotations"
+
+[[keys.command]]
+key = "prefix+alt+d"
+type = "plugin_action"
+command = "annotate.open"
+description = "review documents here"
+
+[[keys.command]]
+key = "prefix+shift+o"
+type = "plugin_action"
+command = "annotate.last"
+description = "review agent replies"
+
+[[keys.command]]
+key = "prefix+ctrl+o"
+type = "plugin_action"
+command = "annotate.last-newest"
+description = "review newest agent reply"

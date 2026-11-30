@@ -70,6 +70,10 @@ class ShreydotTests(unittest.TestCase):
                 (home / ".agents/skills/five-knuckle-shuffle").resolve(),
                 ROOT / "agents/skills/five-knuckle-shuffle",
             )
+            for agent in (".agents", ".codex", ".claude"):
+                self.assertEqual((home / agent / "skills/shreview").resolve(),
+                                 ROOT / "agents/skills/shreview")
+            self.assertFalse((home / ".claude/skills/code-review").exists())
             self.assertFalse((home / ".zshrc").exists())
             self.assertFalse((home / ".copilot").exists())
             self.assertFalse((home / ".tmux/plugins/tpm").exists())
@@ -86,6 +90,8 @@ class ShreydotTests(unittest.TestCase):
                 (home / ".copilot/copilot-instructions.md").resolve(),
                 ROOT / "claude/AGENTS.md",
             )
+            self.assertEqual((home / ".copilot/skills/shreview").resolve(),
+                             ROOT / "agents/skills/shreview")
             self.assertEqual(
                 (home / ".copilot/settings.json").read_bytes(),
                 (ROOT / "copilot/settings.json").read_bytes(),
