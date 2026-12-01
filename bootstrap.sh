@@ -112,6 +112,9 @@ for relative_path in \
     .agents/skills/shreview .codex/skills/shreview .claude/skills/shreview \
     .copilot/skills/shreview .claude/skills/worktree-manager \
     .agents/skills/five-knuckle-shuffle .codex/skills/five-knuckle-shuffle \
+    .claude/skills/five-knuckle-shuffle \
+    .agents/skills/pr-stack-audit .codex/skills/pr-stack-audit .claude/skills/pr-stack-audit \
+    .agents/skills/worktree-manager .codex/skills/worktree-manager \
     .copilot/copilot-instructions.md .copilot/skills/humanizer \
     .local/bin/url-listener .local/bin/url-forwarder-register \
     .local/bin/open-on-host .local/bin/xdg-open; do

@@ -73,6 +73,14 @@ class ShreydotTests(unittest.TestCase):
             for agent in (".agents", ".codex", ".claude"):
                 self.assertEqual((home / agent / "skills/shreview").resolve(),
                                  ROOT / "agents/skills/shreview")
+            for agent in (".agents", ".codex", ".claude"):
+                for skill, source in (
+                    ("five-knuckle-shuffle", "agents/skills/five-knuckle-shuffle"),
+                    ("pr-stack-audit", "agents/skills/pr-stack-audit"),
+                    ("worktree-manager", "claude/skills/worktree-manager"),
+                ):
+                    self.assertEqual((home / agent / "skills" / skill).resolve(),
+                                     ROOT / source)
             self.assertFalse((home / ".claude/skills/code-review").exists())
             self.assertFalse((home / ".zshrc").exists())
             self.assertFalse((home / ".copilot").exists())

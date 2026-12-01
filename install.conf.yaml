@@ -38,6 +38,7 @@
     ~/.codex/AGENTS.md: agents/AGENTS.md
     ~/.agents/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
     ~/.codex/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
+    ~/.claude/skills/five-knuckle-shuffle: agents/skills/five-knuckle-shuffle
     ~/.agents/skills/pr-stack-audit: agents/skills/pr-stack-audit
     ~/.codex/skills/pr-stack-audit: agents/skills/pr-stack-audit
     ~/.claude/skills/pr-stack-audit: agents/skills/pr-stack-audit

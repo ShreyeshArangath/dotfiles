@@ -18,12 +18,19 @@ flowchart TD
   Plan --> Accepted[User accepts canonical plan]
   Accepted --> Impl[gippity implements and checks]
   Impl --> Pause[Pause at exact commit]
-  Pause --> Review[claudinho reviews]
+  Pause --> Choice[Ask reviewer and model; wait for answer]
+  Choice --> Review[Selected reviewer reviews]
   Review -->|Findings| Fix[gippity fixes and checks]
   Fix --> Pause
   Review -->|No unresolved findings| Verify[Coordinator verifies]
   Verify --> Draft[Draft PR]
 ```
+
+## Session setup, implementation, and review consent
+
+An explicit invocation authorizes the workflow's session setup and implementation delegation. After the plan is accepted, launch Gippity on the left and Claudinho on the right. Keep Claudinho idle; opening its session does not authorize a review. The coordinator gives Gippity the implementation task and follows its progress instead of implementing the feature itself. Reviewer selection must not block implementation or cause the coordinator to take over.
+
+Before sending a review task, ask which reviewer and model the user wants, then wait for the answer. Use the selected reviewer for that run; do not require Claudinho if the user chooses another permitted reviewer. Do not send review instructions to the idle session before that choice. After fixes, ask and wait again before a repeat or resumed paid review. The global review-consent rule controls review execution; it does not cancel the workflow's pane setup, implementation delegation, or existing plan-acceptance requirement.
 
 ## Plan mode
 
@@ -80,17 +87,17 @@ Use the user's current authorization for trust prompts concerning this verified 
 
 ## Implement, review, and fix
 
-Give both sessions the original issue, canonical plan, acceptance criteria, repo instructions, reference implementations, convention findings, and justified deviations. Include the research report, intended change surface, preserved contracts, and smallest-design rationale, plus relevant skill references. Do not pass only a ticket and a general instruction to use Ponytail. `gippity` is the single implementation writer and owns edits, commits, and checks. The reviewer must not mutate implementation files. It reviews the actual behavior and connected code independently of the implementer's summary, including whether the diff follows the identified conventions and whether any deviation remains justified.
+Give Gippity the original issue, canonical plan, acceptance criteria, repo instructions, reference implementations, convention findings, and justified deviations. Give the chosen reviewer this context only after the user selects the reviewer and model. Include the research report, intended change surface, preserved contracts, and smallest-design rationale, plus relevant skill references. Do not pass only a ticket and a general instruction to use Ponytail. `gippity` is the single implementation writer and owns edits, commits, and checks. The reviewer must not mutate implementation files. It reviews the actual behavior and connected code independently of the implementer's summary, including whether the diff follows the identified conventions and whether any deviation remains justified.
 
 1. Have `gippity` finish checks, commit the candidate, and pause implementation. Inspect status yourself; resolve uncommitted implementation changes while preserving unrelated work. Record immutable base and head SHAs for the full diff.
-2. Have `claudinho` review that exact commit against the requirements. Require concrete findings with file/line, failure case, and smallest fix. Also require a necessity review: for each changed API or added abstraction, identify the current requirement it serves and whether the existing path suffices. Treat unjustified API churn or complexity as actionable findings, even when tests pass. Reviewer suggestions do not expand scope; accept added machinery only for a demonstrated in-scope failure. Distinguish actionable defects, suggestions, and product decisions. Run `ponytail-review` before delivery.
-3. Inspect findings and code yourself, then send actionable fixes back to `gippity`. It fixes, reruns relevant checks, commits, and pauses. Re-review the new head and full final diff. Any subsequent candidate edit repeats this loop, including prose edits from `unslop`.
+2. Ask which reviewer and model the user wants and wait for the answer. Then have the selected reviewer review that exact commit against the requirements. Require concrete findings with file/line, failure case, and smallest fix. Also require a necessity review: for each changed API or added abstraction, identify the current requirement it serves and whether the existing path suffices. Treat unjustified API churn or complexity as actionable findings, even when tests pass. Reviewer suggestions do not expand scope; accept added machinery only for a demonstrated in-scope failure. Distinguish actionable defects, suggestions, and product decisions. Run `ponytail-review` before delivery.
+3. Inspect findings and code yourself, then send actionable fixes back to `gippity`. It fixes, reruns relevant checks, commits, and pauses. Ask and wait for reviewer/model selection before any automated re-review of the new head and full final diff. Any subsequent candidate edit repeats this consent gate, including prose edits from `unslop`.
 4. Confirm the reviewed head and implementation status remain unchanged. The coordinator inspects the actual final diff and verifies acceptance criteria through relevant tests or live behavior, beyond session reports or compilation. Compare the full diff to the planned change surface; remove unsupported additions and verify existing callers/contracts still work. Record any justified expansion.
 
 Continue until no actionable findings remain within scope. Report blocked or inconclusive checks honestly. If access, a product decision, or repeated unresolved failure prevents progress, preserve the work and report the blocker instead of cycling indefinitely or claiming completion.
 
 ## Deliver a draft
 
-Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. Claudinho owns independent review; do not invoke external review bots. Route its actionable findings through the same loop.
+Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. The user-selected reviewer owns independent review; do not invoke external review bots. Route its actionable findings through the same loop.
 
 Verify a new PR is a draft (or an existing PR retains its prior status) and its head matches the reviewed SHA. Hand back issue/PR links, canonical plan, worktree/branch, reviewed SHA, verification results, and unresolved blockers or decisions. Never merge, deploy, mark ready, or mark the issue complete without explicit authorization.

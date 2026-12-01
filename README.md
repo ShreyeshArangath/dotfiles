@@ -193,6 +193,22 @@ Cursor needs the vscode-neovim extension. Space is leader, and space-gd goes to 
 Copilot's instructions. Run `p10k configure` to regenerate the prompt config with
 the wizard's full comments.
 
+### Claude Code instructions and skills
+
+`shreydot install agents --links-only` links `~/.claude/CLAUDE.md` to
+`claude/AGENTS.md`, which imports the shared `~/.agents/AGENTS.md` and the
+optional, local-only `~/.agents/AGENTS.work.md`. Keep private instructions in
+that local file; its contents are never installed from this repo.
+
+Both installers link `five-knuckle-shuffle`, `shreview`, `pr-stack-audit`, and
+`worktree-manager` into the shared, Codex, and Claude skill directories.
+Other locally installed skills stay untouched.
+
+In a fresh Claude Code session, use `/memory` to inspect loaded instructions
+and `/skills` to check enabled skills. Invoke `/five-knuckle-shuffle` or
+`/shreview` explicitly when needed. Loaded instructions guide the agent;
+they do not guarantee compliance. This setup targets local Claude Code.
+
 ## Keep workplace settings local
 
 Shell settings go in `~/.zshrc.local`, which is sourced after the shared config.

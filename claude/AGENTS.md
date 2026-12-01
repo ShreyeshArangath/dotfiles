@@ -1,6 +1,7 @@
 # Development conventions
 
 @~/.agents/AGENTS.md
+@~/.agents/AGENTS.work.md
 
 - Use Herdr and its skill for terminal, pane, tab, session, or workspace operations.
 - When checking bindings, read `~/.tmux.conf` or `~/.config/herdr/config.toml`.

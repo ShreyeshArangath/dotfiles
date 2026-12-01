@@ -55,6 +55,12 @@ class SetupTests(unittest.TestCase):
         }
         expected.update({f"{agent}/skills/shreview": "agents/skills/shreview"
                          for agent in (".agents", ".codex", ".claude")})
+        expected.update({f"{agent}/skills/five-knuckle-shuffle": "agents/skills/five-knuckle-shuffle"
+                         for agent in (".agents", ".codex", ".claude")})
+        expected.update({f"{agent}/skills/pr-stack-audit": "agents/skills/pr-stack-audit"
+                         for agent in (".agents", ".codex", ".claude")})
+        expected.update({f"{agent}/skills/worktree-manager": "claude/skills/worktree-manager"
+                         for agent in (".agents", ".codex", ".claude")})
         for destination, source in expected.items():
             with self.subTest(destination=destination):
                 link = self.home / destination
