@@ -126,6 +126,12 @@ A feature page uses these sections in order. Leave out sections that do not appl
 
 **After a Notion change:** fetch the saved page. Verify the parent, links, content, and diagram. Confirm that child pages remain intact after structural edits. Use Notion URLs for handoffs so planning context is available on other devices.
 
+## Pull request titles
+
+Every PR title, including a draft, must use `type(scope): summary`. Choose the type that describes the change, such as `feat`, `fix` or `bug`, `enhancement`, `perf`, `refactor`, `docs`, `test`, or `chore`. Use the repo’s established type when it has one. Name the affected product or component in the scope and write a short, imperative summary. Example: `feat(athena): store private packet comments in PostgreSQL`.
+
+Set the title explicitly when creating a PR. When creating or updating a PR, verify its published title and correct it if it does not follow this format.
+
 ## Pull request descriptions
 
 **NEVER EVER include Notion pages in PR descriptions.** Do not link, cite, mention, or otherwise reference Notion pages in a PR description, even in a private repository. Keep planning notes in Notion and make the PR description self-contained with the code changes and verification results.
@@ -149,6 +155,10 @@ Rust domain behavior MUST live on the struct or enum that owns the data, depende
 ## Validation ownership
 
 ALL validation MUST live at the API layer, NOT the object/domain layer. Validate and parse incoming data in API request types, handlers, or API-boundary adapters before passing it into domain objects. Domain objects consume validated inputs; do not add or relocate validation into their constructors, methods, or storage clients. Keep validation methods on their API-owned request types where appropriate. This rule overrides any skill or older guidance that places validation on domain objects. Do not silently remove existing checks during a refactor: relocate them to the API boundary and verify the same rejected inputs remain rejected.
+
+## Database identifiers
+
+Store all IDs as strings in the database. In PostgreSQL, use `TEXT` for primary keys and their foreign keys. Generate UUID values in application code, validate incoming UUIDs at the API boundary, and persist their canonical string form. Do not use native `UUID` columns or database-generated UUID defaults for IDs.
 
 ## Storage SDK object names
 
