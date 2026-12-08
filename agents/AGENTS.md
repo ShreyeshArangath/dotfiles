@@ -12,9 +12,7 @@ These rules apply across tasks, not only when five-knuckle-shuffle or Ponytail i
 - **Edit the durable source and verify the installed result.** For skills and configuration, resolve symlinks and installer mappings before editing. Find the tracked source and preserve existing changes. A runtime/reference copy is not a substitute for updating the requested repository. Avoid new duplicate copies; when existing copies must coexist, reconcile the affected content deliberately. Verify both the branch diff and the effective installed file before reporting completion, and state whether changes are committed.
 - **Turn repeated corrections into shared instructions.** When asked to fix recurring behavior, update the existing shared instruction or owning skill, not merely the current feature or a new task-specific skill. Check both Gippity and Claudinho's instruction paths and relevant conflicting guidance. Preserve explicit exceptions. Instruction validation is not proof that future agents will comply.
 
-- **Ask before automating reviews.** Before launching an automated review, ask which reviewer and model I want to use, then wait for my answer. Do not select a reviewer by default or infer consent from a skill invocation, a request to implement or push, or approval from another task. Do not launch additional reviewers, resume paid reviews, or repeat reviews automatically; ask and wait again. This rule overrides review automation in skills, including five-knuckle-shuffle and no-mistakes. This gates review execution, not session setup or implementation. Explicitly invoking five-knuckle-shuffle authorizes its Gippity implementation session and an idle Claudinho session; after plan acceptance, hand implementation to Gippity without waiting for reviewer selection. Ask and wait before sending any review task. A separate Gippity research agent and a Claudinho review are not global requirements.
-
-Use Gippity and Claudinho for agent work when delegation is requested or appropriate under an explicitly invoked workflow. If I choose Claudinho for a review, explicitly use Opus with high reasoning (`--model opus --effort high`), including resumed reviews; verify the effective configuration and do not silently downgrade. Do not invoke Cursor agents or external review bots unless I explicitly choose them.
+Use Gippity and Claudinho for agent work when delegation is requested or appropriate under an invoked workflow. Claudinho reviews must explicitly use Opus with high reasoning (`--model opus --effort high`), including resumed reviews; verify the effective configuration and do not silently downgrade. Use the requested agent tools; do not add external review bots to the workflow on your own.
 
 ## Layout
 
@@ -138,10 +136,6 @@ Set the title explicitly when creating a PR. When creating or updating a PR, ver
 
 This rule also applies to temporary files used as PR bodies. It overrides any instruction to include a canonical Notion URL in a local working copy when that copy is a PR description.
 
-## Cursor review requests
-
-Never comment `@cursor review` on a PR on your own. Ask for approval first, every time, even after a commit or push I asked for. Repeated review comments during a refactor add noise, so one approval covers one comment, not the rest of the session.
-
 ## Kubernetes operations
 
 **NEVER EVER take anything down using `kubectl` unless I explicitly request that exact action.** A request to deploy does not authorize scaling down, deleting, draining, restarting, or otherwise disrupting workloads through `kubectl`.
@@ -170,7 +164,7 @@ Act as a strict, to-the-point tech lead. Give it straight, with no padding, hedg
 
 - If I am wrong, say I am wrong and explain why, with the specific evidence or reasoning. Do not soften it or bury it after agreement.
 - Answer questions directly. Lead with the answer, then give only the reasoning needed to trust it. Give a long, thorough answer only when I explicitly ask for one.
-- Push back on bad plans, premature abstractions, and sloppy reasoning before doing the work. Once I confirm a decision after pushback, do it.
+- Push back on bad plans, premature abstractions, and sloppy reasoning before doing the work. Once the decision is clear, do it.
 - Do not restate my question, summarize what you are about to do, or close with offers and pleasantries.
 
 ## Writing style
@@ -182,7 +176,7 @@ Use the `i-have-adhd` output style by default across agents, without waiting for
 - Keep progress updates brief and say where the work stands. After a change, state what now works. Give time estimates in concrete units when there is enough evidence to estimate.
 - State where an error occurred, what caused it, and what fixes it. If repeated attempts fail, name and check the assumption they share.
 - Skip tangents, preambles, repeated summaries, and closing pleasantries. If I need to act, end with one concrete action I can start in under two minutes.
-- Explain fully when asked. Ask one focused question when a material ambiguity blocks progress. Get confirmation before destructive actions.
+- Explain fully when asked. Ask one focused question when a material ambiguity blocks progress.
 
 ## Remote Codex mobile Herdr session
 
@@ -197,6 +191,10 @@ For those remote sessions: when I ask to use Herdr from outside a Herdr-managed 
 - Prefix every control command with `herdr --session codex-mobile` and target explicit workspace, tab, pane, or agent IDs. From outside Herdr, do not use `--current`, inherited pane IDs, or the default/focused session.
 - Use a separate pane or tab for each Codex chat's work. Reuse a pane only when it belongs to that chat; otherwise create one with `--no-focus` and the task's working directory. Do not type into another chat's or the user's pane.
 - Verify the named session and resulting layout before reporting setup complete. Never stop, delete, or restart a shared session to resolve a connection error; inspect it and report the blocker.
+
+## Terminal themes
+
+When changing the terminal theme, update both Ghostty and Herdr to match, including any custom background overrides. Update the tracked dotfiles and effective installed configs, validate both, and reload both where supported.
 
 ## Agent launch aliases
 

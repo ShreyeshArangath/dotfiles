@@ -162,6 +162,7 @@ alias elon-gotta-read='cursor'
 alias claudinho="CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 claude --dangerously-skip-permissions --model opus"
 alias copium="copilot --autopilot"
 alias gippity='codex --dangerously-bypass-approvals-and-sandbox --no-alt-screen'
+alias giplite='codex --dangerously-bypass-approvals-and-sandbox --no-alt-screen --model gpt-6-luna -c model_reasoning_effort="low"'
 alias kayfabe-dev="$HOME/personal/kayfabe/target/debug/kayfabe"
 alias kayfabe-dev-build="cargo build --manifest-path $HOME/personal/kayfabe/Cargo.toml"
 

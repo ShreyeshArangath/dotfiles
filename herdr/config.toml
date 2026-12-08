@@ -6,9 +6,10 @@ shell_mode = "login"
 new_cwd = "follow"
 
 [theme]
-name = "kanagawa"
+name = "gruvbox"
 
 auto_switch = false
+
 [keys]
 reload_config = "prefix+r"
 resize_mode = "prefix+ctrl+r"
@@ -66,6 +67,7 @@ show_agent_labels_on_pane_borders = true
 agent_panel_sort = "priority"
 tab_bar_position = "top"
 tab_bar_right = [
+  { type = "command", command = "iostat -n 0 -c 2 -w 1 | awk 'NR==4 {printf \"CPU %.0f%%\", 100 - $3}'", interval_seconds = 10, timeout_seconds = 3 },
   { type = "command", command = "memory_pressure -Q 2>/dev/null | awk '/System-wide memory free percentage:/ {gsub(/%/, \"\", $5); printf \"MEM %.0f%%\", 100-$5}'", interval_seconds = 10, timeout_seconds = 2 },
   { type = "command", command = "df -k /System/Volumes/Data | awk 'NR==2 {print \"DISK \" $5}'", interval_seconds = 10, timeout_seconds = 2 },
 ]

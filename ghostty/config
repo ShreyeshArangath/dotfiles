@@ -2,3 +2,4 @@ keybind = shift+enter=text:\x1b\r
 window-decoration = true
 macos-titlebar-style = transparent
 font-family = JetBrainsMono Nerd Font Mono
+theme = Gruvbox Dark
