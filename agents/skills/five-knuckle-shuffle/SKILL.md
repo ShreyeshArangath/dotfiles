@@ -1,11 +1,11 @@
 ---
 name: five-knuckle-shuffle
-description: Take a Linear issue URL or identifier to a draft PR in a new Herdr tab, with gippity implementing and claudinho independently reviewing in side-by-side panes. Use when the user requests this coordinated workflow.
+description: Take a Linear issue URL or identifier to a draft PR in a new Herdr tab, with gippity implementing and elon independently reviewing in side-by-side panes. Use when the user requests this coordinated workflow.
 ---
 
 # Five-knuckle-shuffle
 
-Use only Gippity and Claudinho for this workflow. The coordinator owns the outcome, plan, actual diff, verification, and draft PR. `gippity` owns implementation; `claudinho` reviews independently. The objective is to satisfy the requested behavior with the simplest complete design and code that fit the existing codebase. Minimize concepts, interfaces, state, and changed behavior before line count. Simplicity is an acceptance criterion from the start, not a cleanup pass after implementation.
+Use only Gippity and Elon for this workflow. The coordinator owns the outcome, plan, actual diff, verification, and draft PR. `gippity` owns implementation; `elon` reviews independently. The objective is to satisfy the requested behavior with the simplest complete design and code that fit the existing codebase. Minimize concepts, interfaces, state, and changed behavior before line count. Simplicity is an acceptance criterion from the start, not a cleanup pass after implementation.
 
 Read `herdr`, `ponytail`, and `ponytail-review`, using authoritative repo copies where required. Load `unslop` and `dont-sound-like-ai` only when applicable under the user's writing rules. Follow `herdr` for CLI discovery, IDs, layout, agent lifecycle, and prompt delivery. Apply `ponytail` during research, planning, implementation, and review. Apply writing skills only where the user's writing rules call for them.
 
@@ -18,7 +18,7 @@ flowchart TD
   Plan --> Accepted[User accepts canonical plan]
   Accepted --> Impl[gippity implements and checks]
   Impl --> Pause[Pause at exact commit]
-  Pause --> Review[claudinho reviews]
+  Pause --> Review[elon reviews]
   Review -->|Findings| Fix[gippity fixes and checks]
   Fix --> Pause
   Review -->|No unresolved findings| Verify[Coordinator verifies]
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Plan mode
 
-A new feature starts in plan mode and stays there until the user accepts the plan. Do that every time, including when the feature looks small. Do not create the worktree, launch `gippity` or `claudinho`, or edit implementation files before acceptance. A read-only research subagent is required before acceptance; it is separate from the implementation and review sessions.
+A new feature starts in plan mode and stays there until the user accepts the plan. Do that every time, including when the feature looks small. Do not create the worktree, launch `gippity` or `elon`, or edit implementation files before acceptance. A read-only research subagent is required before acceptance; it is separate from the implementation and review sessions.
 
 Before drafting or proposing the plan, complete the repo-pattern inspection below. Entering plan mode does not replace that inspection.
 
@@ -74,7 +74,7 @@ Update main and sync skills according to the repo's actual rules before feature 
 
 Create or reuse the feature worktree and branch from the required starting ref. Under the user's convention, use `<repo>/<feature>` and `shrey/<feature>`; never check the feature branch out in `main`. Record the worktree, branch, starting ref, and canonical plan.
 
-Create an issue-named Herdr tab in that worktree, vertically split into side-by-side panes. Launch `gippity` on the left and `claudinho` on the right using discovered effective alias commands, preserving their permission flags. Always run Claudinho reviews on Opus with high reasoning: explicitly set `--model opus --effort high` on the resolved Claude command, including resumed review sessions. Verify these options against the installed CLI and confirm the effective model and effort before sending the review. Never silently fall back to another model or lower effort; report an unavailable required configuration. Verify agent identity and readiness through Herdr. For long prompts loaded from files, use supported inputs or an argument-array subprocess; never interpolate prompt text into shell code.
+Create an issue-named Herdr tab in that worktree, vertically split into side-by-side panes. Launch `gippity` on the left and `elon` on the right using discovered effective alias commands, preserving their permission flags. Always run Elon reviews on Gemini 4 Neon with high reasoning: explicitly set `--model gemini-4-neon-high` on the resolved Cursor Agent command (`cursor agent --yolo --model gemini-4-neon-high`), including resumed review sessions. Verify these options against the installed CLI and confirm the effective model and effort before sending the review. Never silently fall back to another model or lower effort; report an unavailable required configuration. Verify agent identity and readiness through Herdr. For long prompts loaded from files, use supported inputs or an argument-array subprocess; never interpolate prompt text into shell code.
 
 Use the user's current authorization for trust prompts concerning this verified repo after checking the prompt and repo identity. It does not authorize unrelated paths, actions, or approval dialogs. Follow Herdr's guidance for those and uncertain prompt delivery.
 
@@ -83,7 +83,7 @@ Use the user's current authorization for trust prompts concerning this verified 
 Give both sessions the original issue, canonical plan, acceptance criteria, repo instructions, reference implementations, convention findings, and justified deviations. Include the research report, intended change surface, preserved contracts, and smallest-design rationale, plus relevant skill references. Do not pass only a ticket and a general instruction to use Ponytail. `gippity` is the single implementation writer and owns edits, commits, and checks. The reviewer must not mutate implementation files. It reviews the actual behavior and connected code independently of the implementer's summary, including whether the diff follows the identified conventions and whether any deviation remains justified.
 
 1. Have `gippity` finish checks, commit the candidate, and pause implementation. Inspect status yourself; resolve uncommitted implementation changes while preserving unrelated work. Record immutable base and head SHAs for the full diff.
-2. Have `claudinho` review that exact commit against the requirements. Require concrete findings with file/line, failure case, and smallest fix. Also require a necessity review: for each changed API or added abstraction, identify the current requirement it serves and whether the existing path suffices. Treat unjustified API churn or complexity as actionable findings, even when tests pass. Reviewer suggestions do not expand scope; accept added machinery only for a demonstrated in-scope failure. Distinguish actionable defects, suggestions, and product decisions. Run `ponytail-review` before delivery.
+2. Have `elon` review that exact commit against the requirements. Require concrete findings with file/line, failure case, and smallest fix. Also require a necessity review: for each changed API or added abstraction, identify the current requirement it serves and whether the existing path suffices. Treat unjustified API churn or complexity as actionable findings, even when tests pass. Reviewer suggestions do not expand scope; accept added machinery only for a demonstrated in-scope failure. Distinguish actionable defects, suggestions, and product decisions. Run `ponytail-review` before delivery.
 3. Inspect findings and code yourself, then send actionable fixes back to `gippity`. It fixes, reruns relevant checks, commits, and pauses. Re-review the new head and full final diff. Any subsequent candidate edit repeats this loop, including prose edits from `unslop`.
 4. Confirm the reviewed head and implementation status remain unchanged. The coordinator inspects the actual final diff and verifies acceptance criteria through relevant tests or live behavior, beyond session reports or compilation. Compare the full diff to the planned change surface; remove unsupported additions and verify existing callers/contracts still work. Record any justified expansion.
 
@@ -91,6 +91,6 @@ Continue until no actionable findings remain within scope. Report blocked or inc
 
 ## Deliver a draft
 
-Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. Claudinho owns independent review; do not invoke external review bots. Route its actionable findings through the same loop.
+Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. Elon owns independent review; do not invoke external review bots. Route its actionable findings through the same loop.
 
 Verify a new PR is a draft (or an existing PR retains its prior status) and its head matches the reviewed SHA. Hand back issue/PR links, canonical plan, worktree/branch, reviewed SHA, verification results, and unresolved blockers or decisions. Never merge, deploy, mark ready, or mark the issue complete without explicit authorization.
