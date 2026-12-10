@@ -116,9 +116,9 @@ def profile_links(name, minimal, with_copilot):
             ".codex/skills/worktree-manager": "claude/skills/worktree-manager",
             ".claude/CLAUDE.md": "claude/AGENTS.md",
             ".claude/skills/worktree-manager": "claude/skills/worktree-manager",
-            ".agents/skills/herdr-close-task": "agents/skills/herdr-close-task",
-            ".codex/skills/herdr-close-task": "agents/skills/herdr-close-task",
-            ".claude/skills/herdr-close-task": "agents/skills/herdr-close-task",
+            ".agents/skills/task-cleanup": "agents/skills/task-cleanup",
+            ".codex/skills/task-cleanup": "agents/skills/task-cleanup",
+            ".claude/skills/task-cleanup": "agents/skills/task-cleanup",
             ".claude/hooks/notify-on-stop.py": "claude/hooks/notify-on-stop.py",
             ".claude/claude-logo.png": "claude/claude-logo.png",
         }

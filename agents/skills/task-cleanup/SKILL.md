@@ -1,5 +1,5 @@
 ---
-name: herdr-close-task
+name: task-cleanup
 description: Close out a completed Herdr task by cleaning its build outputs and temporary artifacts, removing its feature worktree, and closing its exact tab. Use when the user asks for a Herdr task closeout.
 ---
 
