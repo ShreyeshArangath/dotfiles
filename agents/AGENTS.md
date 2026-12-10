@@ -136,6 +136,10 @@ Set the title explicitly when creating a PR. When creating or updating a PR, ver
 
 This rule also applies to temporary files used as PR bodies. It overrides any instruction to include a canonical Notion URL in a local working copy when that copy is a PR description.
 
+## Cursor Bugbot after opening a draft PR
+
+When you create a draft PR with substantive code or behavior changes in a repo with Cursor Bugbot configured, run the `cursor-review-loop` skill immediately. The draft PR request authorizes the loop for that PR. Keep going across review rounds until Bugbot reports a clean result on the latest substantive changes and all actionable Bugbot threads are addressed. Honor any narrower instructions I give, and skip docs-only, formatting-only, and behavior-preserving rename changes unless I explicitly ask for a review.
+
 ## Kubernetes operations
 
 **NEVER EVER take anything down using `kubectl` unless I explicitly request that exact action.** A request to deploy does not authorize scaling down, deleting, draining, restarting, or otherwise disrupting workloads through `kubectl`.

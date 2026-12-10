@@ -114,6 +114,7 @@ for relative_path in \
     .agents/skills/five-knuckle-shuffle .codex/skills/five-knuckle-shuffle \
     .claude/skills/five-knuckle-shuffle \
     .agents/skills/pr-stack-audit .codex/skills/pr-stack-audit .claude/skills/pr-stack-audit \
+    .agents/skills/cursor-review-loop .codex/skills/cursor-review-loop .claude/skills/cursor-review-loop \
     .agents/skills/worktree-manager .codex/skills/worktree-manager \
     .copilot/copilot-instructions.md .copilot/skills/humanizer \
     .local/bin/url-listener .local/bin/url-forwarder-register \

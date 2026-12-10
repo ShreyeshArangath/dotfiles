@@ -23,6 +23,7 @@ flowchart TD
   Fix --> Pause
   Review -->|No unresolved findings| Verify[Coordinator verifies]
   Verify --> Draft[Draft PR]
+  Draft -->|When required by AGENTS.md| Bugbot[Cursor Bugbot loop]
 ```
 
 ## Plan mode
@@ -91,6 +92,6 @@ Continue until no actionable findings remain within scope. Report blocked or inc
 
 ## Deliver a draft
 
-Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. Elon owns independent review; do not invoke external review bots. Route its actionable findings through the same loop.
+Create new PRs as DRAFT after required checks and review; preserve the status of an existing PR when updating it. Follow repo PR rules. Never include Notion references in PR descriptions. Elon owns independent review. After opening the draft, run `cursor-review-loop` when required by the shared AGENTS.md. Route actionable Bugbot findings to Gippity and apply the same checks and independent review before publishing fixes.
 
 Verify a new PR is a draft (or an existing PR retains its prior status) and its head matches the reviewed SHA. Hand back issue/PR links, canonical plan, worktree/branch, reviewed SHA, verification results, and unresolved blockers or decisions. Never merge, deploy, mark ready, or mark the issue complete without explicit authorization.

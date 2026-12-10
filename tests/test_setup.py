@@ -59,6 +59,8 @@ class SetupTests(unittest.TestCase):
                          for agent in (".agents", ".codex", ".claude")})
         expected.update({f"{agent}/skills/pr-stack-audit": "agents/skills/pr-stack-audit"
                          for agent in (".agents", ".codex", ".claude")})
+        expected.update({f"{agent}/skills/cursor-review-loop": "agents/skills/cursor-review-loop"
+                         for agent in (".agents", ".codex", ".claude")})
         expected.update({f"{agent}/skills/worktree-manager": "claude/skills/worktree-manager"
                          for agent in (".agents", ".codex", ".claude")})
         for destination, source in expected.items():

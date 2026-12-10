@@ -77,6 +77,7 @@ class ShreydotTests(unittest.TestCase):
                 for skill, source in (
                     ("five-knuckle-shuffle", "agents/skills/five-knuckle-shuffle"),
                     ("pr-stack-audit", "agents/skills/pr-stack-audit"),
+                    ("cursor-review-loop", "agents/skills/cursor-review-loop"),
                     ("worktree-manager", "claude/skills/worktree-manager"),
                 ):
                     self.assertEqual((home / agent / "skills" / skill).resolve(),

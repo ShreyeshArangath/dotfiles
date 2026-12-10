@@ -1,0 +1,16 @@
+---
+name: cursor-review-loop
+description: Run GitHub Cursor Bugbot on a draft PR through verified fixes, thread resolution, and a clean re-review. Use after creating a substantive draft PR under the shared AGENTS.md rule, or when explicitly asked to run, monitor, or fix GitHub "@cursor review".
+---
+
+# Cursor review loop
+
+Creating a draft PR under the shared AGENTS.md rule or explicitly requesting the full loop authorizes Bugbot requests, scoped fixes, commits and pushes to that PR branch, and replies and resolutions on its Bugbot threads. Honor narrower requests to post once, monitor only, or fix a specific finding.
+
+1. **Confirm the PR.** Read the live draft PR, its base and head SHAs, the full diff, and applicable repo instructions. Use the matching worktree and coordinate with any existing writer. Reuse an active run or clean result for that candidate. When a run is needed, post exactly `@cursor review` as a PR conversation comment. Skip docs-only, formatting-only, and behavior-preserving rename changes unless explicitly requested.
+2. **Wait for Bugbot.** Track the request, the check or review result, and all pages of inline review threads. Match the result to the commit reviewed. A reaction, silence, or a pending check does not clear the candidate. If the head or base moves, reassess before editing, pushing, or requesting another round. If interrupted, resume from the live PR state and reuse any pending run.
+3. **Verify each finding.** Read the exact thread, current code, callers, requirements, and tests. Confirm the failing path or cite the invariant that rules it out. For Athena Subdocs, check ownership across roles, revision changes, retries, partial failures, and whether the assumed stored state can exist. Fix the smallest proven cause at its existing owner. Verify through the normal entry point and check adjacent cases. Follow required local review and verification gates before pushing.
+4. **Push, reply, resolve, and repeat.** Batch confirmed fixes and verify the new head on GitHub. Reply in each original thread with the fix SHA and verification, or the evidence for declining the finding. Resolve only addressed Bugbot threads. Request a review of the new substantive candidate and wait again. If findings were refuted without code changes, request a confirmation round when needed. If Bugbot repeats the same disputed finding on the same candidate, report the disagreement with evidence instead of reposting.
+5. **Keep going until LGTM.** Keep the task active between rounds. Continue until Bugbot posts an explicit clean result, such as “found no new issues,” on the current substantive candidate and all actionable Bugbot threads are addressed. For a trivial follow-up, verify the intervening diff preserves behavior and report the last reviewed SHA. If the run stalls or fails, diagnose the cause and retry recoverable failures. Stop short of completion only when the user pauses the work or a concrete blocker prevents progress.
+
+Return the PR link, reviewed SHA, clean result or blocker, thread dispositions, and checks run. Preserve draft status. Independent Elon review, marking ready, merging, and deploying follow their own authorization and workflow.

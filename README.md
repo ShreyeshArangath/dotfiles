@@ -200,8 +200,9 @@ the wizard's full comments.
 optional, local-only `~/.agents/AGENTS.work.md`. Keep private instructions in
 that local file; its contents are never installed from this repo.
 
-Both installers link `five-knuckle-shuffle`, `shreview`, `pr-stack-audit`, and
-`worktree-manager` into the shared, Codex, and Claude skill directories.
+Both installers link `five-knuckle-shuffle`, `shreview`, `pr-stack-audit`,
+`cursor-review-loop`, and `worktree-manager` into the shared, Codex, and
+Claude skill directories.
 Other locally installed skills stay untouched.
 
 In a fresh Claude Code session, use `/memory` to inspect loaded instructions
