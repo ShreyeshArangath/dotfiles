@@ -39,6 +39,10 @@ A bare directory that already contains its worktrees (no nested `.git`) is the s
 - Name the worktree after the feature.
 - Start every new branch as `shrey/<feature>`, matching the worktree name. Example: `git worktree add -b shrey/search-filters search-filters FETCH_HEAD`.
 
+## Close out a Herdr task
+
+When I ask to close out a Herdr task, use `herdr-close-task`. Clean its build outputs, clear its disposable task artifacts, remove its verified feature worktree, then close the exact Herdr tab. A request to close only a pane or tab, clean only builds, or inspect cleanup candidates covers that narrower action.
+
 ## Notion knowledge base
 
 Notion is the default and source of truth for planning, design, research, specs, decisions, and progress notes. Use the private knowledge-base root page. Its name, URL, and page ID are in `~/.agents/AGENTS.work.md`, which is local and not tracked in dotfiles. Read that file before any Notion work.

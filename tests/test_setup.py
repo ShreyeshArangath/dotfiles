@@ -61,6 +61,8 @@ class SetupTests(unittest.TestCase):
                          for agent in (".agents", ".codex", ".claude")})
         expected.update({f"{agent}/skills/worktree-manager": "claude/skills/worktree-manager"
                          for agent in (".agents", ".codex", ".claude")})
+        expected.update({f"{agent}/skills/herdr-close-task": "agents/skills/herdr-close-task"
+                         for agent in (".agents", ".codex", ".claude")})
         for destination, source in expected.items():
             with self.subTest(destination=destination):
                 link = self.home / destination
