@@ -41,7 +41,7 @@ A bare directory that already contains its worktrees (no nested `.git`) is the s
 
 ## Close out a Herdr task
 
-When I ask to close out a Herdr task, use `task-cleanup`. Clean its build outputs, clear its disposable task artifacts, remove its verified feature worktree, then close the exact Herdr tab. A request to close only a pane or tab, clean only builds, or inspect cleanup candidates covers that narrower action.
+When I ask to close out a Herdr task, use `task-cleanup`. First verify that the feature branch's PR was merged into its intended base. Then clean its build outputs, clear its disposable task artifacts, remove its verified feature worktree, and close the exact Herdr tab. A request to close only a pane or tab, clean only builds, or inspect cleanup candidates covers that narrower action.
 
 ## Notion knowledge base
 
